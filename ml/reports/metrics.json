@@ -1,0 +1,742 @@
+{
+  "metadata": {
+    "dataset": "ml/data/sensor_data.csv",
+    "classes": [
+      "adulterated_milk_10",
+      "adulterated_milk_20",
+      "adulterated_milk_30",
+      "cola",
+      "fresh_milk",
+      "lemon_water",
+      "orange_juice",
+      "plain_water",
+      "salt_water"
+    ],
+    "num_samples": 2700,
+    "features": [
+      "ph",
+      "tds",
+      "conductivity",
+      "temperature"
+    ],
+    "random_seed": 42,
+    "is_simulated": true
+  },
+  "stratified_70_30": {
+    "knn": {
+      "accuracy": 0.9197530864197531,
+      "macro_f1": 0.9191392761265392,
+      "weighted_f1": 0.9191392761265392,
+      "classification_report": {
+        "adulterated_milk_10": {
+          "precision": 0.8148148148148148,
+          "recall": 0.7333333333333333,
+          "f1-score": 0.7719298245614035,
+          "support": 90.0
+        },
+        "adulterated_milk_20": {
+          "precision": 0.8526315789473684,
+          "recall": 0.9,
+          "f1-score": 0.8756756756756757,
+          "support": 90.0
+        },
+        "adulterated_milk_30": {
+          "precision": 0.9775280898876404,
+          "recall": 0.9666666666666667,
+          "f1-score": 0.9720670391061452,
+          "support": 90.0
+        },
+        "cola": {
+          "precision": 0.8541666666666666,
+          "recall": 0.9111111111111111,
+          "f1-score": 0.8817204301075269,
+          "support": 90.0
+        },
+        "fresh_milk": {
+          "precision": 0.8736842105263158,
+          "recall": 0.9222222222222223,
+          "f1-score": 0.8972972972972973,
+          "support": 90.0
+        },
+        "lemon_water": {
+          "precision": 0.9047619047619048,
+          "recall": 0.8444444444444444,
+          "f1-score": 0.8735632183908046,
+          "support": 90.0
+        },
+        "orange_juice": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 90.0
+        },
+        "plain_water": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 90.0
+        },
+        "salt_water": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 90.0
+        },
+        "accuracy": 0.9197530864197531,
+        "macro avg": {
+          "precision": 0.9197319184005234,
+          "recall": 0.9197530864197532,
+          "f1-score": 0.9191392761265392,
+          "support": 810.0
+        },
+        "weighted avg": {
+          "precision": 0.9197319184005235,
+          "recall": 0.9197530864197531,
+          "f1-score": 0.9191392761265392,
+          "support": 810.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          66,
+          11,
+          1,
+          0,
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          81,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          87,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          82,
+          0,
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          0,
+          83,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          14,
+          0,
+          76,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          90,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          90,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          90
+        ]
+      ]
+    },
+    "ann": {
+      "accuracy": 0.9185185185185185,
+      "macro_f1": 0.91874308919455,
+      "weighted_f1": 0.91874308919455,
+      "classification_report": {
+        "adulterated_milk_10": {
+          "precision": 0.7894736842105263,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.8108108108108109,
+          "support": 90.0
+        },
+        "adulterated_milk_20": {
+          "precision": 0.9069767441860465,
+          "recall": 0.8666666666666667,
+          "f1-score": 0.8863636363636364,
+          "support": 90.0
+        },
+        "adulterated_milk_30": {
+          "precision": 0.9887640449438202,
+          "recall": 0.9777777777777777,
+          "f1-score": 0.9832402234636871,
+          "support": 90.0
+        },
+        "cola": {
+          "precision": 0.8163265306122449,
+          "recall": 0.8888888888888888,
+          "f1-score": 0.851063829787234,
+          "support": 90.0
+        },
+        "fresh_milk": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1-score": 0.9,
+          "support": 90.0
+        },
+        "lemon_water": {
+          "precision": 0.8780487804878049,
+          "recall": 0.8,
+          "f1-score": 0.8372093023255814,
+          "support": 90.0
+        },
+        "orange_juice": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 90.0
+        },
+        "plain_water": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 90.0
+        },
+        "salt_water": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 90.0
+        },
+        "accuracy": 0.9185185185185185,
+        "macro avg": {
+          "precision": 0.9199544204933825,
+          "recall": 0.9185185185185186,
+          "f1-score": 0.91874308919455,
+          "support": 810.0
+        },
+        "weighted avg": {
+          "precision": 0.9199544204933826,
+          "recall": 0.9185185185185185,
+          "f1-score": 0.91874308919455,
+          "support": 810.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          75,
+          6,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          78,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          88,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          80,
+          0,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0,
+          0,
+          81,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          18,
+          0,
+          72,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          90,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          90,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          90
+        ]
+      ]
+    }
+  },
+  "cross_device_unseen_unit": {
+    "train_devices": [
+      "UNIT_01",
+      "UNIT_02",
+      "UNIT_03",
+      "UNIT_04"
+    ],
+    "test_device": "UNIT_05",
+    "knn": {
+      "accuracy": 0.8794326241134752,
+      "macro_f1": 0.8790504444627868,
+      "weighted_f1": 0.8789580414029472,
+      "classification_report": {
+        "adulterated_milk_10": {
+          "precision": 0.609375,
+          "recall": 0.6610169491525424,
+          "f1-score": 0.6341463414634146,
+          "support": 59.0
+        },
+        "adulterated_milk_20": {
+          "precision": 0.9215686274509803,
+          "recall": 0.6527777777777778,
+          "f1-score": 0.7642276422764228,
+          "support": 72.0
+        },
+        "adulterated_milk_30": {
+          "precision": 0.9818181818181818,
+          "recall": 0.9152542372881356,
+          "f1-score": 0.9473684210526315,
+          "support": 59.0
+        },
+        "cola": {
+          "precision": 0.8333333333333334,
+          "recall": 0.8620689655172413,
+          "f1-score": 0.847457627118644,
+          "support": 58.0
+        },
+        "fresh_milk": {
+          "precision": 0.7560975609756098,
+          "recall": 1.0,
+          "f1-score": 0.8611111111111112,
+          "support": 62.0
+        },
+        "lemon_water": {
+          "precision": 0.8709677419354839,
+          "recall": 0.84375,
+          "f1-score": 0.8571428571428571,
+          "support": 64.0
+        },
+        "orange_juice": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 71.0
+        },
+        "plain_water": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 64.0
+        },
+        "salt_water": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 55.0
+        },
+        "accuracy": 0.8794326241134752,
+        "macro avg": {
+          "precision": 0.8859067161681765,
+          "recall": 0.8816519921928552,
+          "f1-score": 0.8790504444627868,
+          "support": 564.0
+        },
+        "weighted avg": {
+          "precision": 0.8886288235841053,
+          "recall": 0.8794326241134752,
+          "f1-score": 0.8789580414029472,
+          "support": 564.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          39,
+          1,
+          0,
+          0,
+          19,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          24,
+          47,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          54,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          50,
+          0,
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          62,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          54,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          71,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          64,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          55
+        ]
+      ]
+    },
+    "ann": {
+      "accuracy": 0.8918439716312057,
+      "macro_f1": 0.890583923306238,
+      "weighted_f1": 0.8908397408038017,
+      "classification_report": {
+        "adulterated_milk_10": {
+          "precision": 0.6071428571428571,
+          "recall": 0.576271186440678,
+          "f1-score": 0.591304347826087,
+          "support": 59.0
+        },
+        "adulterated_milk_20": {
+          "precision": 0.9433962264150944,
+          "recall": 0.6944444444444444,
+          "f1-score": 0.8,
+          "support": 72.0
+        },
+        "adulterated_milk_30": {
+          "precision": 0.9827586206896551,
+          "recall": 0.9661016949152542,
+          "f1-score": 0.9743589743589743,
+          "support": 59.0
+        },
+        "cola": {
+          "precision": 0.873015873015873,
+          "recall": 0.9482758620689655,
+          "f1-score": 0.9090909090909091,
+          "support": 58.0
+        },
+        "fresh_milk": {
+          "precision": 0.7176470588235294,
+          "recall": 0.9838709677419355,
+          "f1-score": 0.8299319727891157,
+          "support": 62.0
+        },
+        "lemon_water": {
+          "precision": 0.9491525423728814,
+          "recall": 0.875,
+          "f1-score": 0.9105691056910569,
+          "support": 64.0
+        },
+        "orange_juice": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 71.0
+        },
+        "plain_water": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 64.0
+        },
+        "salt_water": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 55.0
+        },
+        "accuracy": 0.8918439716312057,
+        "macro avg": {
+          "precision": 0.8970125753844324,
+          "recall": 0.8937737950679198,
+          "f1-score": 0.890583923306238,
+          "support": 564.0
+        },
+        "weighted avg": {
+          "precision": 0.9000062349075335,
+          "recall": 0.8918439716312057,
+          "f1-score": 0.8908397408038017,
+          "support": 564.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          34,
+          1,
+          0,
+          0,
+          24,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          21,
+          50,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          57,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          55,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          61,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          0,
+          56,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          71,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          64,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          55
+        ]
+      ]
+    }
+  },
+  "shap_importance": {
+    "ph": 0.07016451588373805,
+    "tds": 0.09716444065510496,
+    "conductivity": 0.09739104561404252,
+    "temperature": 0.03788319005356233
+  }
+}
