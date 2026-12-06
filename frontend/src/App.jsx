@@ -306,7 +306,7 @@ export default function App() {
                       <span className="font-mono font-bold text-emerald-400">
                         {backendMetrics?.stratified_70_30?.ann?.accuracy
                           ? `${(backendMetrics.stratified_70_30.ann.accuracy * 100).toFixed(2)}%`
-                          : '91.85% (Live)'}
+                          : 'Loading...'}
                       </span>
                     </div>
                     <div className="flex justify-between py-1 border-b border-slate-800/40">
@@ -314,7 +314,7 @@ export default function App() {
                       <span className="font-mono font-bold text-blue-400">
                         {backendMetrics?.cross_device_unseen_unit?.ann?.accuracy
                           ? `${(backendMetrics.cross_device_unseen_unit.ann.accuracy * 100).toFixed(2)}%`
-                          : '89.18% (Live)'}
+                          : 'Loading...'}
                       </span>
                     </div>
                     <div className="flex justify-between py-1 border-b border-slate-800/40">

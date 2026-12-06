@@ -1,0 +1,20 @@
+e_number,chemical_name,risk_level,score_penalty,health_note
+E102,Tartrazine,HIGH,12,Artificial yellow azo-dye; linked to hyperactivity in children and allergic reactions.
+E110,Sunset Yellow FCF,HIGH,12,Artificial azo dye; potential allergen and hyperactivity trigger.
+E129,Allura Red AC,HIGH,12,Synthetic red dye; restricted in European nations due to hypersensitivity concerns.
+E150D,Caramel IV (Ammonia Sulphite),HIGH,10,Manufactured with ammonium & sulphite; contains 4-MeI compound of concern.
+E319,TBHQ (Tert-Butylhydroquinone),HIGH,14,Synthetic phenolic antioxidant; potential oxidative stress and immune modulation concerns at higher intakes.
+E250,Sodium Nitrite,HIGH,14,Preservative; forms potentially carcinogenic nitrosamines under high heat/acidic digestion.
+E951,Aspartame,HIGH,10,Artificial sweetener classified by WHO IARC as Group 2B (possibly carcinogenic to humans).
+E950,Acesulfame Potassium,MODERATE,7,Artificial sweetener; emerging research suggests disruption of gut microbiome.
+E955,Sucralose,MODERATE,6,High-intensity artificial sweetener; potential impact on gut bacterial biodiversity.
+E150C,Caramel III (Ammonia),MODERATE,6,Ammonia-treated caramel colour; mild immunological controversy.
+E211,Sodium Benzoate,MODERATE,7,Common preservative; can react with Vitamin C (Ascorbic acid) to form trace benzene.
+E220,Sulphur Dioxide,MODERATE,7,Sulphite preservative; strong allergen risk for asthmatic individuals.
+E223,Sodium Metabisulphite,MODERATE,7,Dough conditioner/preservative; sulphite sensitivity warning for asthmatics.
+E407,Carrageenan,MODERATE,6,Seaweed thickener; potential association with gastrointestinal mucosal inflammation.
+E452,Polyphosphates,MODERATE,5,Emulsifying salts; excess dietary phosphate intake linked to renal stress.
+E621,Monosodium Glutamate (MSG),MODERATE,6,"Flavour enhancer; sensitive individuals may experience flushing, headaches, or palpitations."
+E627,Disodium Guanylate,LOW_MODERATE,4,Purine-based flavour enhancer; individuals with gout should exercise caution.
+E631,Disodium Inosinate,LOW_MODERATE,4,Purine-based flavour enhancer; often paired synergistically with MSG.
+E635,Disodium 5'-Ribonucleotides,LOW_MODERATE,4,Combined nucleotide flavour enhancer; caution advised for uric acid sensitivity.
