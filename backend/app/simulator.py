@@ -50,9 +50,9 @@ class VirtualSensorSimulator:
 
         profile = BASE_LIQUIDS.get(self.current_liquid, BASE_LIQUIDS["plain_water"])
 
-        # Temporal drift terms (slow sinusoidal + linear baseline drift)
-        ph_drift = 0.05 * math.sin(t * 0.03) + 0.001 * t
-        ec_drift = 15.0 * math.sin(t * 0.02) + 0.1 * t
+        # Bounded temporal drift terms (oscillating baseline drift without unbounded runaway)
+        ph_drift = 0.05 * math.sin(t * 0.03)
+        ec_drift = 15.0 * math.sin(t * 0.02)
 
         # Temperature coupling (+1.91% per °C from 25°C)
         temp_factor = 1.0 + 0.0191 * (temp - 25.0)

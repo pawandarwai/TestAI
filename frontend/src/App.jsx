@@ -43,6 +43,13 @@ export default function App() {
   const wsRef = useRef(null);
   const isPausedRef = useRef(isPaused);
   isPausedRef.current = isPaused;
+  const selectedLiquidRef = useRef(selectedLiquid);
+  selectedLiquidRef.current = selectedLiquid;
+  const activeSourceRef = useRef(activeSource);
+  activeSourceRef.current = activeSource;
+  const activePageRef = useRef(activePage);
+  activePageRef.current = activePage;
+  const predictionReqIdRef = useRef(0);
 
   // 1. Fetch Dynamic Backend Metrics on mount
   useEffect(() => {
@@ -54,8 +61,9 @@ export default function App() {
       .catch((err) => console.log('Metrics not yet generated:', err));
   }, []);
 
-  // 2. Perform Single Prediction
-  const runPrediction = async (reading) => {
+  // 2. Perform Single Prediction (guarded against stale out-of-order responses)
+  const runPrediction = async (reading, expectedSource = null) => {
+    const reqId = ++predictionReqIdRef.current;
     setLoadingPrediction(true);
     try {
       const res = await fetch(`${API_BASE}/api/liquid/predict`, {
@@ -65,12 +73,16 @@ export default function App() {
       });
       if (res.ok) {
         const data = await res.json();
+        if (reqId !== predictionReqIdRef.current) return;
+        if (expectedSource && activeSourceRef.current !== expectedSource) return;
         setPrediction(data);
       }
     } catch (err) {
       console.error('Prediction API error:', err);
     } finally {
-      setLoadingPrediction(false);
+      if (reqId === predictionReqIdRef.current) {
+        setLoadingPrediction(false);
+      }
     }
   };
 
@@ -78,28 +90,43 @@ export default function App() {
   useEffect(() => {
     if (activePage !== 'etongue' || activeSource !== 'simulator') {
       if (wsRef.current) {
+        wsRef.current.onclose = null;
+        wsRef.current.onmessage = null;
         wsRef.current.close();
+        wsRef.current = null;
       }
+      setIsWsConnected(false);
       return;
     }
 
-    let socket;
-    let reconnectTimer;
+    let isEffectActive = true;
+    let socket = null;
+    let reconnectTimer = null;
 
     const connectWs = () => {
+      if (!isEffectActive) return;
       socket = new WebSocket(WS_URL);
       wsRef.current = socket;
 
       socket.onopen = () => {
+        if (!isEffectActive) {
+          socket.close();
+          return;
+        }
         setIsWsConnected(true);
-        // Inform backend of current selected liquid
-        socket.send(JSON.stringify({ liquid: selectedLiquid }));
+        // Inform backend of latest selected liquid
+        socket.send(JSON.stringify({ liquid: selectedLiquidRef.current }));
       };
 
       socket.onmessage = (event) => {
-        if (isPausedRef.current) return;
+        if (!isEffectActive || isPausedRef.current) return;
+        if (activePageRef.current !== 'etongue' || activeSourceRef.current !== 'simulator') return;
         try {
           const reading = JSON.parse(event.data);
+          // Drop stale in-flight frames from previously selected liquid
+          if (reading.liquid && reading.liquid !== selectedLiquidRef.current) {
+            return;
+          }
           setCurrentReading(reading);
           setSampleCount((prev) => prev + 1);
 
@@ -114,7 +141,7 @@ export default function App() {
           });
 
           // Run inference on new reading
-          runPrediction(reading);
+          runPrediction(reading, 'simulator');
         } catch (e) {
           console.error('Error parsing WS frame:', e);
         }
@@ -122,29 +149,41 @@ export default function App() {
 
       socket.onclose = () => {
         setIsWsConnected(false);
-        // Attempt auto reconnect after 3 seconds if still on simulator
+        if (!isEffectActive) return;
+        // Attempt auto reconnect after 3 seconds ONLY while still active on simulator
         reconnectTimer = setTimeout(() => {
-          if (activePage === 'etongue' && activeSource === 'simulator') connectWs();
+          if (isEffectActive && activePageRef.current === 'etongue' && activeSourceRef.current === 'simulator') {
+            connectWs();
+          }
         }, 3000);
       };
 
       socket.onerror = (err) => {
         console.warn('WebSocket connection error:', err);
-        socket.close();
+        if (socket) socket.close();
       };
     };
 
     connectWs();
 
     return () => {
+      isEffectActive = false;
       clearTimeout(reconnectTimer);
-      if (socket) socket.close();
+      if (socket) {
+        socket.onopen = null;
+        socket.onmessage = null;
+        socket.onclose = null;
+        socket.onerror = null;
+        socket.close();
+      }
+      wsRef.current = null;
     };
   }, [activePage, activeSource]);
 
   // Handle changing liquid in simulator
   const handleSelectLiquid = (liq) => {
     setSelectedLiquid(liq);
+    selectedLiquidRef.current = liq;
     if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify({ liquid: liq }));
     }
@@ -161,11 +200,12 @@ export default function App() {
       const next = [...prev, { ...reading, time: timeStr }];
       return next.slice(-25);
     });
-    runPrediction(reading);
+    runPrediction(reading, 'manual');
   };
 
   // Handle CSV row inspection
   const handleInspectCsvRow = (row, rowPrediction) => {
+    predictionReqIdRef.current += 1;
     const reading = {
       ph: row.ph,
       tds: row.tds,
@@ -193,7 +233,7 @@ export default function App() {
       const next = [...prev, { ...reading, time: timeStr }];
       return next.slice(-25);
     });
-    runPrediction(reading);
+    runPrediction(reading, 'hardware');
   };
 
   return (

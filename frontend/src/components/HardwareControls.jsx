@@ -65,6 +65,16 @@ export default function HardwareControls({
       setSupported(false);
       setStatusMessage('Web Serial API is not supported in this browser. Use Chrome, Edge, or the Mock Serial dev mode.');
     }
+    return () => {
+      // Stop mock interval or serial reader on tab switch/unmount
+      if (mockTimerRef.current) {
+        clearInterval(mockTimerRef.current);
+        mockTimerRef.current = null;
+      }
+      keepReadingRef.current = false;
+      setIsHardwareConnected(false);
+      setHardwareMode('none');
+    };
   }, []);
 
   const addSerialLog = (line, type = 'data') => {

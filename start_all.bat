@@ -1,7 +1,7 @@
 @echo off
 title TestAI Orchestrator
 echo ==========================================================
-echo Starting TestAI: AI-Powered Electronic Tongue & Safety App
+echo Starting TestAI: AI-Powered Electronic Tongue and Safety App
 echo ==========================================================
 echo.
 
